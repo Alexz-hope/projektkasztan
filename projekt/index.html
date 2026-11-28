@@ -17,12 +17,17 @@
                 </div>
                <div class="board" id="board">
 
-    <label for="wybor">Wybierz kolor karty:</label>
-
+    <label for="wybor" id="text">Wybierz kolor karty:</label>
+    <label for="wybor2" id="text2">Wybierz Wyzej Nizej</label>
+    <label for="wybor2" id="textprzegranej">Przegrałeś! Kliknij talię, aby zacząć od nowa.</label>
     <select id="wybor">
         <option value="czerwony">Czerwony</option>
         <option value="czarny">Czarny</option>
     </select>
+    <select id="wybor2">
+    <option value="wyzsza">Wyższa</option>
+    <option value="nizsza">Niższa</option>
+</select>
 </div>
             </div>
     </div>
@@ -48,13 +53,13 @@
             <div class="player">
                     <span>Gracz: <strong id="display-name"></strong></span>
                     <br>
-                    <span>Punkty: <strong>0</strong></span>
+                    <span>Punkty: <strong id="score">0</strong></span>
                     <br>
-                    <span>Etap: <strong>0</strong></span>
+                    <span>Etap: <strong id="levels">0</strong></span>
                     <br>
-                    <span>Wygrane: <strong>0</strong></span>
+                    <span>Wygrane: <strong id="wins">0</strong></span>
                     <br>
-                    <span>Przegrane <strong>0</strong></span>
+                    <span>Przegrane <strong id="loses">0</strong></span>
                     <br>
                 </div>
         </div>
@@ -63,6 +68,9 @@
     <script>
         $('.hidden-panel').hide();
           $('.right-panel').hide();
+          $('#wybor2').hide()
+          $('#text2').hide()
+          $('#textprzegranej').hide();
     </script>
 
 </body>
