@@ -1,14 +1,17 @@
+
 $(document).ready(function() {
 
     let karty = [];
     const kolory = ["kier", "karo", "trefl", "pik"];
     const wartosci = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"];
-    
+
     let etapGry = 1;
-    let poprzedniIndex = null;
+    let pierwszyIndex = null;
+    let drugiIndex = null;
 
     function stworzTalie() {
         karty = [];
+
         for (let i = 0; i < kolory.length; i++) {
             for (let j = 0; j < wartosci.length; j++) {
                 karty.push(wartosci[j] + "_" + kolory[i] + ".png");
@@ -18,8 +21,8 @@ $(document).ready(function() {
 
     $('.hidden-panel').hide();
     $('.right-panel').hide();
-    $('#wybor2').hide();
-    $('#text2').hide();
+
+    $('#wybor2, #text2, #wybor3, #text3').hide();
     $('#textprzegranej').hide();
 
     $('#start-form').on('submit', function(e) {
@@ -45,31 +48,34 @@ $(document).ready(function() {
 
     function resetujGre() {
         $('#board img').remove();
-        $('#wybor').show();
-        $('#text').show();
-        $('#wybor2').hide();
-        $('#text2').hide();
+
+        $('#wybor, #text').show();
+        $('#wybor2, #text2').hide();
+        $('#wybor3, #text3').hide();
         $('#textprzegranej').hide();
 
         etapGry = 1;
-        poprzedniIndex = null;
+        pierwszyIndex = null;
+        drugiIndex = null;
+
         stworzTalie();
     }
 
     function przegrana() {
         let loses = parseInt($('#loses').text()) || 0;
+
         $('#loses').text(loses + 1);
 
-        $('#wybor').hide();
-        $('#text').hide();
-        $('#wybor2').hide();
-        $('#text2').hide();
+        $('#wybor, #text').hide();
+        $('#wybor2, #text2').hide();
+        $('#wybor3, #text3').hide();
+
         $('#textprzegranej').show();
     }
 
     $('.taliakart img').off('click').on('click', function() {
 
-        if ($('#textprzegranej').is(':visible')) {
+        if ($('#textprzegranej').is(':visible') || etapGry === 4) {
             resetujGre();
             return;
         }
@@ -83,13 +89,21 @@ $(document).ready(function() {
         let nazwaKarty = karty[losowyIndex];
 
         let podzial = nazwaKarty.split("_");
+
         let wartoscKarty = podzial[0];
         let kolorKarty = podzial[1].replace(".png", "");
 
         karty.splice(losowyIndex, 1);
 
-        let obrazek = $('<img>').attr('src', '../taliakart/' + nazwaKarty).attr('alt', 'Karta').addClass('karta-wylosowana');
+        let aktualnyIndex = wartosci.indexOf(wartoscKarty);
+
+        let obrazek = $('<img>')
+            .attr('src', '../taliakart/' + nazwaKarty)
+            .attr('alt', 'Karta')
+            .addClass('karta-wylosowana');
+
         let ostatniaKarta = $('#board .karta-wylosowana').last();
+
         if (ostatniaKarta.length > 0) {
             ostatniaKarta.after(obrazek);
         } else {
@@ -101,43 +115,95 @@ $(document).ready(function() {
 
 
         if (etapGry === 1) {
-            let wybranyKolor = $('#wybor').val();
-            let czyCzerwony = (kolorKarty === "kier" || kolorKarty === "karo");
-            let czyCzarny = (kolorKarty === "trefl" || kolorKarty === "pik");
 
-            let wygrana = (wybranyKolor === "czerwony" && czyCzerwony) || (wybranyKolor === "czarny" && czyCzarny);
+            let wybranyKolor = $('#wybor').val();
+
+            let czyCzerwony = kolorKarty === "kier" || kolorKarty === "karo";
+
+            let czyCzarny =  kolorKarty === "trefl" || kolorKarty === "pik";
+
+            let wygrana =
+                (wybranyKolor === "czerwony" && czyCzerwony) ||
+                (wybranyKolor === "czarny" && czyCzarny);
 
             if (wygrana) {
+
                 $('#score').text(score + 100);
                 $('#wins').text(wins + 1);
 
-                poprzedniIndex = wartosci.indexOf(wartoscKarty);
+                pierwszyIndex = aktualnyIndex;
+
                 etapGry = 2;
 
-                $('#wybor').hide();
-                $('#text').hide();
-                $('#wybor2').show();
-                $('#text2').show();
+                $('#wybor, #text').hide();
+                $('#wybor2, #text2').show();
+
             } else {
                 przegrana();
             }
         }
 
+        
+
         else if (etapGry === 2) {
+
             let wyborGracza = $('#wybor2').val();
-            let aktualnyIndex = wartosci.indexOf(wartoscKarty);
 
             let wygrana = false;
-            if (wyborGracza === "wyzsza" && aktualnyIndex > poprzedniIndex) {
+
+            if ( wyborGracza === "wyzsza" && aktualnyIndex > pierwszyIndex ) {
                 wygrana = true;
-            } else if (wyborGracza === "nizsza" && aktualnyIndex < poprzedniIndex) {
+
+            } else if ( wyborGracza === "nizsza" && aktualnyIndex < pierwszyIndex) {
                 wygrana = true;
             }
 
             if (wygrana) {
+
                 $('#score').text(score + 100);
                 $('#wins').text(wins + 1);
-                poprzedniIndex = aktualnyIndex;
+
+                drugiIndex = aktualnyIndex;
+
+                etapGry = 3;
+
+                $('#wybor2, #text2').hide();
+                $('#wybor3, #text3').show();
+
+            } else {
+                przegrana();
+            }
+        }
+
+
+        else if (etapGry === 3) {
+
+            let wyborGracza = $('#wybor3').val();
+
+            let minIndex = Math.min(pierwszyIndex, drugiIndex);
+            let maxIndex = Math.max(pierwszyIndex, drugiIndex);
+
+            let wygrana = false;
+
+            if (
+                wyborGracza === "na_zewnatrz" && (aktualnyIndex < minIndex || aktualnyIndex > maxIndex)
+            ) {
+                wygrana = true;
+
+            } else if (
+                wyborGracza === "w_srodku" && aktualnyIndex > minIndex && aktualnyIndex < maxIndex) {
+                wygrana = true;
+            }
+
+            if (wygrana) {
+
+                $('#score').text(score + 100);
+                $('#wins').text(wins + 1);
+
+                etapGry = 4;
+
+                $('#wybor3, #text3').hide();
+
             } else {
                 przegrana();
             }

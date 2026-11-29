@@ -19,6 +19,7 @@
 
     <label for="wybor" id="text">Wybierz kolor karty:</label>
     <label for="wybor2" id="text2">Wybierz Wyzej Nizej</label>
+    <label for="wybor2" id="text3">w Srodku na zewnatrz</label>
     <label for="wybor2" id="textprzegranej">Przegrałeś! Kliknij talię, aby zacząć od nowa.</label>
     <select id="wybor">
         <option value="czerwony">Czerwony</option>
@@ -28,6 +29,11 @@
     <option value="wyzsza">Wyższa</option>
     <option value="nizsza">Niższa</option>
 </select>
+<select id="wybor3">
+    <option value="na_zewnatrz">na_zewnatrz</option>
+    <option value="w_srodku">w_srodku</option>
+</select>
+
 </div>
             </div>
     </div>
@@ -70,6 +76,8 @@
           $('.right-panel').hide();
           $('#wybor2').hide()
           $('#text2').hide()
+          $('#wybor3').hide()
+          $('#text3').hide()
           $('#textprzegranej').hide();
     </script>
 
