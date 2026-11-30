@@ -22,7 +22,7 @@ $(document).ready(function() {
     $('.hidden-panel').hide();
     $('.right-panel').hide();
 
-    $('#wybor2, #text2, #wybor3, #text3').hide();
+    $('#wybor2, #text2, #wybor3, #text3 ,#wybor4, #text4').hide();
     $('#textprzegranej').hide();
 
     $('#start-form').on('submit', function(e) {
@@ -52,7 +52,9 @@ $(document).ready(function() {
         $('#wybor, #text').show();
         $('#wybor2, #text2').hide();
         $('#wybor3, #text3').hide();
+        $('#wybor4, #text4').hide();
         $('#textprzegranej').hide();
+        $('#textwygranej').hide();
 
         etapGry = 1;
         pierwszyIndex = null;
@@ -65,17 +67,17 @@ $(document).ready(function() {
         let loses = parseInt($('#loses').text()) || 0;
 
         $('#loses').text(loses + 1);
-
+        $('#levels').text("1")
         $('#wybor, #text').hide();
         $('#wybor2, #text2').hide();
         $('#wybor3, #text3').hide();
-
+        $('#wybor4, #text4').hide();
         $('#textprzegranej').show();
     }
 
     $('.taliakart img').off('click').on('click', function() {
 
-        if ($('#textprzegranej').is(':visible') || etapGry === 4) {
+        if ($('#textprzegranej').is(':visible') ||$('#textwygranej').is(':visible') ) {
             resetujGre();
             return;
         }
@@ -130,7 +132,7 @@ $(document).ready(function() {
 
                 $('#score').text(score + 100);
                 $('#wins').text(wins + 1);
-
+                $('#levels').text("2")
                 pierwszyIndex = aktualnyIndex;
 
                 etapGry = 2;
@@ -162,7 +164,7 @@ $(document).ready(function() {
 
                 $('#score').text(score + 100);
                 $('#wins').text(wins + 1);
-
+                $('#levels').text("3")
                 drugiIndex = aktualnyIndex;
 
                 etapGry = 3;
@@ -199,10 +201,46 @@ $(document).ready(function() {
 
                 $('#score').text(score + 100);
                 $('#wins').text(wins + 1);
-
+                $('#levels').text("4")
                 etapGry = 4;
 
                 $('#wybor3, #text3').hide();
+                $('#wybor4, #text4').show();
+
+            } else {
+                przegrana();
+            }
+        }
+        else if(etapGry === 4) {
+
+            let wybranyKolor = $('#wybor4').val();
+
+            let czykaro = kolorKarty === "karo";
+
+            let czykier =  kolorKarty === "kier";
+
+            let czytrefl =  kolorKarty === "trefl" ;
+
+            let czypik =  kolorKarty ===  "pik";
+
+            let wygrana =
+                (wybranyKolor === "karo" && czykaro) ||
+                (wybranyKolor === "kier" && czykier) ||
+                (wybranyKolor === "trefl" && czytrefl)||
+                (wybranyKolor === "pik" && czypik);
+
+            if (wygrana) {
+
+                $('#score').text(score + 100);
+                $('#wins').text(wins + 1);
+                $('#levels').text("5 ostatni")
+                etapGry = 5;
+
+                $('#wybor, #text').hide();
+                $('#wybor2, #text2').hide();
+                $('#wybor3, #text3').hide();
+                $('#wybor4, #text4').hide();
+                $('#textwygranej').show();
 
             } else {
                 przegrana();
