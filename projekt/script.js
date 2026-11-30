@@ -24,6 +24,8 @@ $(document).ready(function() {
 
     $('#wybor2, #text2, #wybor3, #text3 ,#wybor4, #text4').hide();
     $('#textprzegranej').hide();
+    $('#procent_here').text("100%");
+    $('#procent_nextlevel').text("50%");
 
     $('#start-form').on('submit', function(e) {
         e.preventDefault();
@@ -67,7 +69,9 @@ $(document).ready(function() {
         let loses = parseInt($('#loses').text()) || 0;
 
         $('#loses').text(loses + 1);
-        $('#levels').text("1")
+        $('#levels').text("1");
+        $('#procent_here').text("100%");
+        $('#procent_nextlevel').text("50%");
         $('#wybor, #text').hide();
         $('#wybor2, #text2').hide();
         $('#wybor3, #text3').hide();
@@ -133,6 +137,8 @@ $(document).ready(function() {
                 $('#score').text(score + 100);
                 $('#wins').text(wins + 1);
                 $('#levels').text("2")
+                $('#procent_here').text("72,34%");
+                $('#procent_nextlevel').text("36,17%");
                 pierwszyIndex = aktualnyIndex;
 
                 etapGry = 2;
@@ -165,6 +171,8 @@ $(document).ready(function() {
                 $('#score').text(score + 100);
                 $('#wins').text(wins + 1);
                 $('#levels').text("3")
+                $('#procent_here').text("62,90%");
+                $('#procent_nextlevel').text("22,75%");
                 drugiIndex = aktualnyIndex;
 
                 etapGry = 3;
@@ -187,13 +195,10 @@ $(document).ready(function() {
 
             let wygrana = false;
 
-            if (
-                wyborGracza === "na_zewnatrz" && (aktualnyIndex < minIndex || aktualnyIndex > maxIndex)
-            ) {
+            if (wyborGracza === "na_zewnatrz" && (aktualnyIndex < minIndex || aktualnyIndex > maxIndex)) {
                 wygrana = true;
 
-            } else if (
-                wyborGracza === "w_srodku" && aktualnyIndex > minIndex && aktualnyIndex < maxIndex) {
+            } else if (wyborGracza === "w_srodku" && aktualnyIndex > minIndex && aktualnyIndex < maxIndex) {
                 wygrana = true;
             }
 
@@ -202,6 +207,8 @@ $(document).ready(function() {
                 $('#score').text(score + 100);
                 $('#wins').text(wins + 1);
                 $('#levels').text("4")
+                $('#procent_here').text("26,67%");
+                $('#procent_nextlevel').text("6,07%");
                 etapGry = 4;
 
                 $('#wybor3, #text3').hide();

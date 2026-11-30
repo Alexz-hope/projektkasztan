@@ -19,33 +19,33 @@
 
     <label for="wybor" id="text">Wybierz kolor karty:</label>
     <label for="wybor2" id="text2">Wybierz Wyzej Nizej</label>
-    <label for="wybor2" id="text3">w Srodku na zewnatrz</label>
-     <label for="wybor2" id="text4">wybierz znaczek(kolor)</label>
+    <label for="wybor2" id="text3">W Srodku na zewnatrz</label>
+    <label for="wybor2" id="text4">Wybierz znaczek(kolor)</label>
     <label for="wybor2" id="textprzegranej">Przegrałeś! Kliknij talię, aby zacząć od nowa.</label>
     <label for="wybor2" id="textwygranej">Wygrałeś Gre Kliknij talię, aby zagrac jeszcze raz</label>
     <select id="wybor">
-        <option value="czerwony">Czerwony</option>
-        <option value="czarny">Czarny</option>
+        <option value="czerwony">Czerwony (♦️♥️)</option>
+        <option value="czarny">Czarny(♠️♣️)</option>
     </select>
     <select id="wybor2">
-    <option value="wyzsza">Wyższa</option>
-    <option value="nizsza">Niższa</option>
+    <option value="wyzsza">Wyższa (↑)</option>
+    <option value="nizsza">Niższa(↓)</option>
 </select>
 <select id="wybor3">
-    <option value="na_zewnatrz">na_zewnatrz</option>
-    <option value="w_srodku">w_srodku</option>
+    <option value="na_zewnatrz">na_zewnatrz (← →)</option>
+    <option value="w_srodku">w_srodku (→ ←)</option>
 </select>
 <select id="wybor4">
-    <option value="karo">Karo(kwadracik)</option>
-    <option value="kier">Kier(Serce)</option>
-    <option value="trefl">Trefl(koniczynka)</option>
-    <option value="pik">Pik(Wino)</option>
+    <option value="karo">Karo(♦️)</option>
+    <option value="kier">Kier(♥️)</option>
+    <option value="trefl">Trefl(♣️)</option>
+    <option value="pik">Pik(♠️)</option>
 </select>
 
-</div>
-            </div>
     </div>
-                <div id="start-screen" class="start-screen">
+      </div>
+    </div>
+        <div id="start-screen" class="start-screen">
                 <h2>Nowa Gra</h2>
                 <form id="start-form">
                     <input type="text" id="player-name" placeholder="Wpisz imię (min. 3 znaki)" maxlength="15">
@@ -54,9 +54,9 @@
                 </form>
                 
             </div>
-    <div class="right-panel" >
+        <div class="right-panel" >
             <div class="taliakart">
-                    <h2>taliakart</h2>
+                    <h1>Talia Kart</h1>
                     <img src="../img/backcard.png" alt="Talia kart">
                 </div>
         
@@ -71,10 +71,25 @@
                     <br>
                     <span>Etap: <strong id="levels">1</strong></span>
                     <br>
+                    <span>Szanse na tym poziomie: <strong id="procent_here"></strong></span>
+                    <br>
+                    <span>Szanse na przejscie: <strong id="procent_nextlevel"></strong></span>
+                    <br>
                     <span>Wygrane: <strong id="wins">0</strong></span>
                     <br>
                     <span>Przegrane <strong id="loses">0</strong></span>
                     <br>
+                </div>
+                <h2>Wartosci</h2>
+                <div class="player">
+                    
+                    <p>J (Walet)11</p>
+                    <br>
+                    <p>Q (Dama)12</p>
+                    <br>
+                    <p>K (Król)13</p>
+                    <br>
+                    <p>A (As)14 (Najwyższa)</p>
                 </div>
         </div>
 
