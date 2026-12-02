@@ -57,6 +57,7 @@ $(document).ready(function() {
         $('#wybor4, #text4').hide();
         $('#textprzegranej').hide();
         $('#textwygranej').hide();
+        
 
         etapGry = 1;
         pierwszyIndex = null;
@@ -247,7 +248,7 @@ $(document).ready(function() {
                 $('#wybor2, #text2').hide();
                 $('#wybor3, #text3').hide();
                 $('#wybor4, #text4').hide();
-                $('#textwygranej').show();
+                $('#textwygranej').slideDown();
 
             } else {
                 przegrana();

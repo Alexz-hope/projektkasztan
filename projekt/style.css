@@ -11,7 +11,7 @@ body {
     background-image: url('../img/tło.png');
     background-size: cover;
     background-position: center;
-    
+    position: relative;
     height: 100vh;
     
    
@@ -34,7 +34,7 @@ body {
 .taliakart {
     position: relative;
     color: white;
-    padding: 25px;
+    padding-bottom: 40px;
     border-radius: 10px;
     width: 320px;
 }
@@ -214,5 +214,20 @@ button:hover {
 }
 #loses{
     color: red;
+}
+.wygrana{
+    background-color:#2c221e ;
+    color: #e6dfd1;
+    text-align: center;
+    padding-top: 40px;
+    border: 1px solid #d4c5a9;
+    border-radius: 5px;
+    width: 350px;
+    height: 100px;
+    top: 30px;
+    left: 760px;
+    position: absolute;
+    z-index: 10;
+   
 }
 
